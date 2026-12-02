@@ -232,13 +232,27 @@ input[type=range]{width:100%;accent-color:var(--ember);margin:0}
 .chat .msg .label.nasa{color:var(--blue)}.chat .msg .label.general{color:var(--ok)}.chat .msg .label.redirect{color:var(--ember)}
 .chat .msg .src{margin-top:8px;font:400 12px/1.5 var(--mono);color:var(--muted)}
 .chat .msg .via{display:block;margin-top:4px;font:400 11px/1.4 var(--mono);color:rgba(244,239,231,.4)}
-.chat .typing{display:flex;gap:5px;padding:8px 0 8px 12px}
 .chat .typing i{width:6px;height:6px;border-radius:50%;background:var(--muted);animation:bob 1s infinite}
 .chat .typing i:nth-child(2){animation-delay:.15s}.chat .typing i:nth-child(3){animation-delay:.3s}
 @keyframes bob{0%,100%{opacity:.3;transform:none}50%{opacity:1;transform:translateY(-3px)}}
 .chat-suggest{display:flex;gap:8px;overflow-x:auto;padding:0 18px 12px;scrollbar-width:none}
 .chat-suggest button{flex:0 0 auto;font:500 13px/1.2 var(--body);color:var(--ink);background:transparent;border:1px solid var(--faint);border-radius:999px;padding:8px 12px;cursor:pointer;white-space:nowrap}
 .chat-suggest button:hover{border-color:var(--ember);color:var(--ember)}
+.chat{--c-youssef:#FF8A3D;--c-nour:#8CCFFF;--c-mc:#86E3A8}
+.roster{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.roster b{font:600 10.5px/1 var(--mono);letter-spacing:.08em;padding:5px 8px;border-radius:999px;border:1px solid currentColor}
+.roster .c-youssef,.chat .msg.c-youssef .who{color:var(--c-youssef)}
+.roster .c-nour,.chat .msg.c-nour .who{color:var(--c-nour)}
+.roster .c-mc,.chat .msg.c-mc .who{color:var(--c-mc)}
+.chat .msg.bot.c-youssef{border-left-color:var(--c-youssef)}
+.chat .msg.bot.c-nour{border-left-color:var(--c-nour);align-self:flex-start;margin-left:18px}
+.chat .msg.bot.c-mc{border-left-color:var(--c-mc);background:rgba(134,227,168,.05);border-radius:0 12px 12px 0;padding:8px 12px}
+.chat .msg .who{display:block;font:600 10.5px/1.4 var(--mono);letter-spacing:.16em;text-transform:uppercase;margin-bottom:4px}
+.chat .msg .who em{font-style:normal;color:var(--muted);letter-spacing:.1em}
+.chat .typing{display:block;padding:2px 0 2px 12px}
+.chat .typing .dots{display:flex;gap:5px;padding-top:4px}
+.chat-suggest .listen{border-color:var(--c-mc);color:var(--c-mc)}
+.chat-suggest .listen:hover{background:var(--c-mc);color:#06130b;border-color:var(--c-mc)}
 .chat-form{display:flex;gap:8px;padding:12px 14px;border-top:1px solid var(--faint)}
 .chat-form input{flex:1;min-width:0;font:400 16px/1.2 var(--body);color:var(--ink);background:rgba(255,255,255,.05);border:1px solid var(--faint);border-radius:999px;padding:11px 16px}
 .chat-form input:focus{outline:none;border-color:var(--ember)}
@@ -282,7 +296,7 @@ input[type=range]{width:100%;accent-color:var(--ember);margin:0}
       <h1 class="title fade" style="--d:1s">Flame in <b>Freefall</b></h1>
       <p class="tagline fade" style="--d:1.8s">A story in four gravities, and one fire that refuses to behave.</p>
       <p class="presents fade" style="--d:2.4s">Based on NASA microgravity combustion research · NASA Space Apps Challenge 2026</p>
-      <button class="ask fade" style="--d:2.6s" type="button" data-open-chat>Ask Mission Control</button>
+      <button class="ask fade" style="--d:2.6s" type="button" data-open-chat>Talk to the crew</button>
       <a class="begin fade" style="--d:2.8s" href="#ch1">Scroll to begin</a>
     </div>
   </section>
@@ -438,7 +452,7 @@ input[type=range]{width:100%;accent-color:var(--ember);margin:0}
   <div class="role"><h4>Sources</h4><ul id="srcs"></ul></div>
   <div class="role"><h4>Made by</h4><p>Team Galaxy Exploration · Port Said<br>NASA Space Apps Challenge 2026 · Challenge: Flame in Freefall</p></div>
   <p class="disclaimer">A student project, not an official NASA website. Data from NASA PSI and NTRS. The flame is a simplified teaching model, not an engineering tool.</p>
-  <div class="role"><h4>Mission Control</h4><p>FlameBot <i>(answers from NASA research, on your device)</i></p></div>
+  <div class="role"><h4>On the crew channel</h4><p>Cmdr. Youssef · Eng. Nour · Mission Control <i>(answers from NASA research, on your device)</i></p></div>
   <p class="presents">Stay for the post-credits scene</p>
 </section>
 
@@ -448,7 +462,7 @@ input[type=range]{width:100%;accent-color:var(--ember);margin:0}
     <p class="lbl">Post-credits scene</p>
     <h2>Your hand on the <span class="s">gravity.</span></h2>
     <p class="m">While this panel is on screen, the flame is yours. Pick a world, feed it oxygen, then cut the fans and see what's left.</p>
-    <button class="ask" type="button" data-open-chat style="justify-self:start">Ask FlameBot why</button>
+    <button class="ask" type="button" data-open-chat style="justify-self:start">Ask the crew why</button>
   </div>
   <div class="lab">
     <div class="ctl">
@@ -476,17 +490,17 @@ input[type=range]{width:100%;accent-color:var(--ember);margin:0}
 </section>
 
 <!-- ================= FLAMEBOT ================= -->
-<button class="chat-fab" id="chatFab" type="button" aria-label="Ask FlameBot at Mission Control" aria-expanded="false" aria-controls="chat"><i></i><span>Ask Mission Control</span></button>
-<section class="chat" id="chat" role="dialog" aria-label="FlameBot chat" aria-hidden="true">
+<button class="chat-fab" id="chatFab" type="button" aria-label="Talk to the crew" aria-expanded="false" aria-controls="chat"><i></i><span>Talk to the crew</span></button>
+<section class="chat" id="chat" role="dialog" aria-label="Crew channel" aria-hidden="true">
   <header class="chat-head">
-    <div><strong>FlameBot</strong><span class="chat-sub">Mission Control · NASA fire research</span></div>
+    <div><strong>Crew channel</strong><span class="chat-sub">Shackleton Station · live</span><span class="roster"><b class="c-youssef">Cmdr. Youssef</b><b class="c-nour">Eng. Nour</b><b class="c-mc">Mission Control</b></span></div>
     <button class="chat-close" id="chatClose" type="button" aria-label="Close chat">×</button>
   </header>
   <p class="chat-status" id="chatStatus"><i></i><span>Starting up…</span></p>
   <div class="chat-body" id="chatBody" aria-live="polite"></div>
   <div class="chat-suggest" id="chatSuggest"></div>
   <form class="chat-form" id="chatForm" autocomplete="off">
-    <input id="chatInput" name="chatInput" type="text" placeholder="Ask about fire in space…" aria-label="Your question" maxlength="300">
+    <input id="chatInput" name="chatInput" type="text" placeholder="Ask the crew about fire in space…" aria-label="Your question" maxlength="300">
     <button type="submit">Send</button>
   </form>
 </section>
@@ -973,22 +987,27 @@ requestAnimationFrame(frame);
 </script>
 <script>
 /* ==========================================================
-   FlameBot — retrieval + Chrome built-in AI (Gemini Nano)
-   Rule 1: NASA question     -> answer from knowledge file + source
-   Rule 2: general science   -> AI's own knowledge, labelled
-   Rule 3: unrelated         -> polite redirect
-   If the on-device AI is unavailable, keyword search still answers.
+   Crew channel: Commander Youssef, Engineer Nour and Mission Control
+   talk to each other about the visitor's question.
+   - Mission Control answers only from the NASA knowledge file, with sources.
+   - On Chrome with on-device AI (Gemini Nano) the crew's exchange is written
+     by the model from those facts; otherwise it is built from the knowledge file.
+   - "Listen in" lets the crew talk among themselves with no question at all.
    ========================================================== */
 (() => {
   "use strict";
-
   const $ = (s) => document.querySelector(s);
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-  const REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const pick = (a) => a[Math.floor(Math.random() * a.length)];
 
-  const GREETING = "Mission Control here. I'm FlameBot. Ask me anything about fire in space, and I'll answer from NASA's research.";
-  const REDIRECT = "That's outside my mission. I cover NASA fire-safety research, so ask me about fire in space.";
+  const CREW = {
+    youssef: { name: "Cmdr. Youssef", tag: "CMDR", cls: "c-youssef" },
+    nour:    { name: "Eng. Nour",     tag: "ENG",  cls: "c-nour" },
+    mc:      { name: "Mission Control", tag: "MC", cls: "c-mc" }
+  };
+
   const SHOWCASE = [
     "What should astronauts do first if a fire starts?",
     "Why is a flame round in space?",
@@ -998,144 +1017,125 @@ requestAnimationFrame(frame);
     "Where are smoke detectors on the ISS?"
   ];
 
-  /* ---------------- Knowledge file ---------------- */
+  /* ---------------- knowledge file + retrieval ---------------- */
   const STOP = new Set(("a an the is are was were be been being of in on at to for and or but what why how when where who whom which " +
     "does do did can could would should will shall it its this that these those i you me my we our your about with from by as into " +
     "than then there their they them if so not no yes please tell explain give us much many more most any some very just also " +
     "get got has have had there's what's whats it's").split(" "));
   const LOW = new Set(["fire", "flame", "space", "nasa", "astronaut", "iss", "station", "oxygen", "burn", "experiment"]);
   const SYN = { "o2": "oxygen", "o₂": "oxygen", "fires": "fire", "flames": "flame", "astronauts": "astronaut", "crew": "astronaut", "extinguished": "extinguish" };
-  const stem = (w) => {
-    w = SYN[w] || w;
-    if (w.length > 4) w = w.replace(/(ing|edly|ed|es|s)$/, "");
-    if (w.length > 4) w = w.replace(/e$/, "");
-    return w;
-  };
+  const stem = (w) => { w = SYN[w] || w; if (w.length > 4) w = w.replace(/(ing|edly|ed|es|s)$/, ""); if (w.length > 4) w = w.replace(/e$/, ""); return w; };
   const norm = (s) => " " + s.toLowerCase().replace(/o₂/g, "o2").replace(/[^a-z0-9%\-\s]/g, " ").replace(/\s+/g, " ").trim() + " ";
   const toks = (s) => norm(s).trim().split(" ").filter((w) => w && !STOP.has(w)).map(stem);
 
   const KB = [];
-  EXPERIMENTS.forEach((x) => KB.push({
-    kind: "xp", title: `${x.name}: ${x.full}`,
+  EXPERIMENTS.forEach((x) => KB.push({ kind: "xp", xp: x, title: `${x.name}: ${x.full}`,
     context: `${x.name} (${x.full}, ${x.era}). Where: ${x.hardware}. Fuel: ${x.fuel}. Oxygen: ${x.oxygen}. Airflow: ${x.airflow}. Finding: ${x.finding} Why it matters for Moon/Mars: ${x.moon}`,
-    answer: `${x.name} (${x.full}): ${x.finding} Why it matters: ${x.moon}`,
-    kw: x.keywords.concat([x.name.toLowerCase()]), sources: x.sources
-  }));
+    answer: `${x.name}, ${x.full}. ${x.finding}`, kw: x.keywords.concat([x.name.toLowerCase()]), sources: x.sources }));
   QA.forEach((e) => KB.push({ kind: "qa", title: e.q, context: `Q: ${e.q} A: ${e.a}`, answer: e.a, kw: e.k, sources: e.s }));
-  GLOSSARY.forEach((g) => KB.push({ kind: "gl", title: g.t, context: `${g.t}: ${g.d}`, answer: `${g.t}: ${g.d}`, kw: g.k.concat(["what is " + g.t.toLowerCase(), "define " + g.t.toLowerCase()]), sources: [SOURCES.glossary] }));
+  GLOSSARY.forEach((g) => KB.push({ kind: "gl", title: g.t, context: `${g.t}: ${g.d}`, answer: `${g.t}: ${g.d}`,
+    kw: g.k.concat(["what is " + g.t.toLowerCase(), "define " + g.t.toLowerCase()]), sources: [SOURCES.glossary] }));
   KB.forEach((e) => {
     e.kwN = e.kw.map((k) => k.toLowerCase());
-    e.kwT = new Set(e.kwN.flatMap(toks));
-    e.titleT = new Set(toks(e.title));
-    e.textT = new Set(toks(e.context));
+    e.kwT = new Set(e.kwN.flatMap(toks)); e.titleT = new Set(toks(e.title)); e.textT = new Set(toks(e.context));
+    // which experiment does this entry lean on? (for the crew's take-away)
+    if (!e.xp) e.xp = EXPERIMENTS.find((x) => (e.sources || []).some((s) => x.sources.includes(s))) || null;
   });
 
-  // Is the question about our domain at all?
-  const DOMAIN = /(fire|flam|burn|smok|oxygen|\bo2\b|combust|extingu|detector|alarm|ignit|soot|spacesuit|\bsuit|website|\bsite\b|flamebot|\bbot\b|\byou\b|meter|gauge|\bpsi\b|ntrs|\bdata|bass|saffire|\bflex|acme|\bcfi|cygnus|\bmir\b|apollo|kvant|microgravity|gravity|buoyan|diffus|rocket|propellant|nitrogen|monoxide|formaldehyde|\bcir\b|mdca|glovebox|\bvent|airflow|\bfans?\b|particle|aerosol|mist|firefighter|offline|internet|wi-?fi|extinction|habitat|rover|artemis|\blab\b|simulat|post-credits|mission control|shackleton|nour|youssef|moon|mars|orbit)/i;
+  const DOMAIN = /(fire|flam|burn|smok|oxygen|\bo2\b|combust|extingu|detector|alarm|ignit|soot|spacesuit|\bsuit|website|\bsite\b|flamebot|\bbot\b|\byou\b|meter|gauge|\bpsi\b|ntrs|\bdata|bass|saffire|\bflex|acme|\bcfi|cygnus|\bmir\b|apollo|kvant|microgravity|gravity|buoyan|diffus|rocket|propellant|nitrogen|monoxide|formaldehyde|\bcir\b|mdca|glovebox|\bvent|airflow|\bfans?\b|particle|aerosol|mist|firefighter|offline|internet|wi-?fi|extinction|habitat|rover|artemis|\blab\b|simulat|post-credits|mission control|shackleton|nour|youssef|commander|crew|moon|mars|orbit)/i;
   const isDomain = (q) => DOMAIN.test(q) || /\bSAME(-R)?\b/.test(q);
 
   function retrieve(question, n = 3) {
-    const qn = norm(question);
-    const qt = toks(question);
-    const scored = KB.map((e) => {
+    const qn = norm(question), qt = toks(question);
+    return KB.map((e) => {
       let s = 0;
-      for (const k of e.kwN) {
-        if (qn.includes(" " + k + " ") || (k.includes(" ") && qn.includes(k))) s += k.includes(" ") ? 5 : 2.5;
-      }
-      for (const t of qt) {
-        const w = LOW.has(t) ? .3 : 1;
-        if (e.kwT.has(t)) s += 2 * w;
-        else if (e.titleT.has(t)) s += 1.5 * w;
-        else if (e.textT.has(t)) s += .5 * w;
-      }
-      if (e.kind === "qa") s *= 1.1; // prefer hand-written answers on ties
+      for (const k of e.kwN) if (qn.includes(" " + k + " ") || (k.includes(" ") && qn.includes(k))) s += k.includes(" ") ? 5 : 2.5;
+      for (const t of qt) { const w = LOW.has(t) ? .3 : 1;
+        if (e.kwT.has(t)) s += 2 * w; else if (e.titleT.has(t)) s += 1.5 * w; else if (e.textT.has(t)) s += .5 * w; }
+      if (e.kind === "qa") s *= 1.1;
       return { e, s };
-    }).sort((a, b) => b.s - a.s);
-    return scored.slice(0, n).filter((r) => r.s > 0);
+    }).sort((a, b) => b.s - a.s).slice(0, n).filter((r) => r.s > 0);
   }
 
-  /* ---------------- Chrome built-in AI ---------------- */
+  /* ---------------- on-device AI (optional) ---------------- */
   const LM = self.LanguageModel;
   const LM_OPTS = { expectedInputs: [{ type: "text", languages: ["en"] }], expectedOutputs: [{ type: "text", languages: ["en"] }] };
-  const SYSTEM = "You are FlameBot, a friendly assistant on a NASA Space Apps website about fire safety in microgravity. " +
-    "Keep answers short: 2 to 4 sentences, plain English, no markdown, no lists. Never invent numbers, dates or experiment names.";
-  let aiState = "none";   // none | downloadable | downloading | available
-  let baseSession = null;
-
+  const SYSTEM = "You write short radio exchanges for a crew at a Moon base. Plain English, no markdown. Never invent numbers, dates or experiment names.";
+  let aiState = "none", baseSession = null;
   const statusEl = $("#chatStatus");
-  function setStatus(kind, text) {
-    statusEl.className = "chat-status " + kind;
-    statusEl.querySelector("span").textContent = text;
-  }
+  const setStatus = (kind, text) => { statusEl.className = "chat-status " + kind; statusEl.querySelector("span").textContent = text; };
 
   async function checkAI() {
-    if (!LM || !LM.availability) { aiState = "none"; setStatus("offline", "Offline search mode"); return; }
+    if (!LM || !LM.availability) { aiState = "none"; setStatus("offline", "Crew channel · answers from NASA's knowledge file"); return; }
     try {
       const a = await LM.availability(LM_OPTS);
       aiState = a === "readily" ? "available" : a;
-      if (aiState === "available") setStatus("ai", "On-device AI ready · works offline");
-      else if (aiState === "downloadable" || aiState === "downloading") setStatus("offline", "Search mode · AI will download on first question");
-      else setStatus("offline", "Offline search mode");
-    } catch { aiState = "none"; setStatus("offline", "Offline search mode"); }
+      if (aiState === "available") setStatus("ai", "Crew channel · on-device AI ready");
+      else if (aiState === "downloadable" || aiState === "downloading") setStatus("offline", "Crew channel · AI will download on first question");
+      else setStatus("offline", "Crew channel · answers from NASA's knowledge file");
+    } catch { aiState = "none"; setStatus("offline", "Crew channel · answers from NASA's knowledge file"); }
   }
-
   async function getSession() {
     if (baseSession) return baseSession;
     if (aiState === "none" || aiState === "unavailable") return null;
-    baseSession = await LM.create({
-      ...LM_OPTS,
-      initialPrompts: [{ role: "system", content: SYSTEM }],
-      monitor(m) {
-        m.addEventListener("downloadprogress", (e) => {
-          const pct = Math.round((e.loaded > 1 ? e.loaded / (e.total || 1) : e.loaded) * 100);
-          setStatus("offline", `Downloading AI… ${pct}%`);
-        });
-      }
-    });
-    aiState = "available";
-    setStatus("ai", "On-device AI ready · works offline");
+    baseSession = await LM.create({ ...LM_OPTS, initialPrompts: [{ role: "system", content: SYSTEM }],
+      monitor(m) { m.addEventListener("downloadprogress", (e) => setStatus("offline", `Downloading AI… ${Math.round((e.loaded > 1 ? e.loaded / (e.total || 1) : e.loaded) * 100)}%`)); } });
+    aiState = "available"; setStatus("ai", "Crew channel · on-device AI ready");
     return baseSession;
   }
-
-  async function aiStream(prompt, onText) {
-    const base = await getSession();
-    if (!base) throw new Error("no-ai");
+  async function aiPrompt(prompt) {
+    const base = await getSession(); if (!base) throw new Error("no-ai");
     const s = base.clone ? await base.clone() : base;
     try {
-      let full = "";
-      if (s.promptStreaming) {
-        const stream = s.promptStreaming(prompt);
-        for await (const chunk of stream) {
-          full = full && chunk.startsWith(full) ? chunk : full + chunk; // handles cumulative or delta chunks
-          if (/on-device model is not available|just echoing/i.test(full)) throw new Error("stub-model");
-          onText(full);
-        }
-      } else {
-        full = await s.prompt(prompt);
-        if (/on-device model is not available|just echoing/i.test(full)) throw new Error("stub-model");
-        onText(full);
-      }
-      if (/on-device model is not available|just echoing back the input/i.test(full)) throw new Error("stub-model");
+      const full = String(await s.prompt(prompt) || "");
+      if (/on-device model is not available|just echoing/i.test(full)) throw new Error("stub-model");
       return full.trim();
-    } finally {
-      if (s !== base && s.destroy) s.destroy();
-    }
+    } finally { if (s !== base && s.destroy) s.destroy(); }
   }
   const withTimeout = (p, ms) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), ms))]);
 
-  /* ---------------- Chat UI ---------------- */
+  // Turn "YOUSSEF: ..." lines from the model into crew turns.
+  function parseScript(text) {
+    const map = { youssef: "youssef", commander: "youssef", cmdr: "youssef", nour: "nour", engineer: "nour", eng: "nour", mc: "mc", "mission control": "mc" };
+    const out = [];
+    text.replace(/\*\*/g, "").split(/\n+/).forEach((line) => {
+      const m = line.match(/^\s*([A-Za-z .]+?)\s*:\s*(.+)$/);
+      if (!m) return;
+      const who = map[m[1].toLowerCase().replace(/\./g, "").trim()];
+      if (who && m[2].trim()) out.push({ who, text: m[2].trim() });
+    });
+    return out.slice(0, 5);
+  }
+
+  /* ---------------- building the crew's exchange ---------------- */
+  const CLOSE = {
+    suppress: ["Copied. Rule one up here: stop the air.", "That's why my hand is always near the fan switch.", "Noted. We cut the airflow before anything else."],
+    detect:   ["Then we trust the sensors, not our eyes.", "Copy. No one calls a fire out until the gas readings say so.", "Noted. Detectors go where the air moves."],
+    prevent:  ["Then nothing flies until it's tested in the right gravity.", "Copy. Earth paperwork doesn't make it safe up here.", "Noted. Test at real oxygen, real gravity, real size."]
+  };
+  const ASK_MC = ["Mission Control, what does NASA have on that?", "Good question. Mission Control, give us the data.", "Let's hear the science first. Mission Control?", "Mission Control, you're up."];
+
+  function buildExchange({ question, hit, fromCrew }) {
+    const e = hit.e, turns = [];
+    if (fromCrew) turns.push({ who: "nour", text: "Mission Control, quick one: " + question.charAt(0).toLowerCase() + question.slice(1) });
+    else turns.push({ who: "youssef", text: pick(ASK_MC) });
+    turns.push({ who: "mc", text: e.answer, sources: e.sources, label: "From NASA research" });
+    if (e.xp && e.xp.moon) turns.push({ who: "nour", text: "So for us at Shackleton: " + e.xp.moon.charAt(0).toLowerCase() + e.xp.moon.slice(1) });
+    const focus = e.xp && e.xp.focus && e.xp.focus[0];
+    turns.push({ who: "youssef", text: focus ? pick(CLOSE[focus]) : "Logged. Keep the questions coming, that's how we stay alive up here." });
+    return turns;
+  }
+
+  /* ---------------- chat UI ---------------- */
   const fab = $("#chatFab"), chat = $("#chat"), body = $("#chatBody");
   const form = $("#chatForm"), input = $("#chatInput"), suggest = $("#chatSuggest");
-  let greeted = false, busy = false;
+  let opened = false, busy = false;
+  const discussed = new Set();
 
   function openChat() {
     chat.classList.add("open"); chat.setAttribute("aria-hidden", "false");
     fab.classList.add("hide"); fab.setAttribute("aria-expanded", "true");
-    if (!greeted) {
-      greeted = true;
-      addBot({ text: GREETING });
-      renderSuggestions(SHOWCASE);
-    }
+    if (!opened) { opened = true; play(greeting()); }
     setTimeout(() => input.focus({ preventScroll: true }), 350);
   }
   function closeChat() {
@@ -1148,144 +1148,115 @@ requestAnimationFrame(frame);
   $("#chatClose").addEventListener("click", closeChat);
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && chat.classList.contains("open")) closeChat(); });
 
+  const greeting = () => [
+    { who: "youssef", text: "Channel open. We've got a visitor on the line." },
+    { who: "nour", text: "Welcome to Shackleton Station. Ask us anything about fire up here." },
+    { who: "mc", text: "And I'll back every answer with NASA's research, with the source attached." }
+  ];
+
   function renderSuggestions(list) {
-    suggest.innerHTML = list.map((q, k) => `<button type="button" style="--k:${k}">${esc(q)}</button>`).join("");
+    suggest.innerHTML = `<button type="button" class="listen" data-listen>Listen in on the crew</button>` +
+      list.map((q) => `<button type="button">${esc(q)}</button>`).join("");
   }
   suggest.addEventListener("click", (e) => {
-    const b = e.target.closest("button");
-    if (b && !busy) ask(b.textContent);
+    const b = e.target.closest("button"); if (!b || busy) return;
+    if (b.hasAttribute("data-listen")) listenIn(); else ask(b.textContent);
   });
+  renderSuggestions(SHOWCASE);
 
   const scrollDown = () => { body.scrollTop = body.scrollHeight; };
-
   function addUser(text) {
-    const el = document.createElement("div");
-    el.className = "msg user"; el.textContent = text;
+    const el = document.createElement("div"); el.className = "msg user"; el.textContent = text;
     body.appendChild(el); scrollDown();
   }
-  function addTyping() {
-    const el = document.createElement("div");
-    el.className = "msg bot typing"; el.innerHTML = "<i></i><i></i><i></i>";
-    body.appendChild(el); scrollDown();
-    return el;
-  }
-  function labelHTML(label) {
-    if (label === "nasa") return `<span class="label nasa">From NASA research</span><br>`;
-    if (label === "general") return `<span class="label general">General science info</span><br>`;
-    if (label === "redirect") return `<span class="label redirect">Off topic</span><br>`;
-    return "";
+  function addTyping(who) {
+    const el = document.createElement("div"); el.className = "msg bot typing " + CREW[who].cls;
+    el.innerHTML = `<span class="who">${CREW[who].name}</span><span class="dots"><i></i><i></i><i></i></span>`;
+    body.appendChild(el); scrollDown(); return el;
   }
   function sourcesHTML(sources, via) {
     let h = "";
     if (sources && sources.length) {
-      const uniq = [...new Map(sources.map((s) => [s.url, s])).values()].slice(0, 2);
-      h += `<div class="src">Source: ${uniq.map((s) => `<a href="${s.url}"${s.url.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${esc(s.label)}</a>`).join(" · ")}</div>`;
+      const uniq = [...new Map(sources.filter(Boolean).map((s) => [s.url, s])).values()].slice(0, 2);
+      if (uniq.length) h += `<div class="src">Source: ${uniq.map((s) => `<a href="${s.url}"${s.url.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${esc(s.label)}</a>`).join(" · ")}</div>`;
     }
     if (via) h += `<span class="via">${esc(via)}</span>`;
     return h;
   }
-  function addBot({ text, label, sources, via }) {
+  async function say(turn, via) {
+    const c = CREW[turn.who];
+    const typing = addTyping(turn.who);
+    await sleep(REDUCED ? 0 : Math.min(1400, 420 + turn.text.length * 9));
+    typing.remove();
     const el = document.createElement("div");
-    el.className = "msg bot";
-    el.innerHTML = labelHTML(label) + `<span class="txt">${esc(text)}</span>` + sourcesHTML(sources, via);
+    el.className = "msg bot " + c.cls;
+    el.innerHTML = `<span class="who">${c.name}${turn.label ? ` <em>· ${esc(turn.label)}</em>` : ""}</span><span class="txt">${esc(turn.text)}</span>` + sourcesHTML(turn.sources, via);
     body.appendChild(el); scrollDown();
-    return el;
   }
-  // Word-by-word reveal for answers from the offline search, so both modes feel alive.
-  async function typeOut(el, text) {
-    const span = el.querySelector(".txt");
-    if (REDUCED) { span.textContent = text; return; }
-    const words = text.split(" ");
-    span.textContent = "";
-    for (let i = 0; i < words.length; i++) {
-      span.textContent += (i ? " " : "") + words[i];
-      if (i % 3 === 0) scrollDown();
-      await sleep(18);
+  async function play(turns, via) {
+    busy = true; form.querySelector("button").disabled = true;
+    for (const t of turns) await say(t, t.sources ? via : null);
+    busy = false; form.querySelector("button").disabled = false;
+  }
+
+  async function crewFor(question, fromCrew) {
+    const hits = retrieve(question), best = hits[0];
+    const domain = fromCrew || isDomain(question);
+    if (!(best && best.s >= 4 && domain)) {
+      if (domain) return { turns: [
+        { who: "youssef", text: "Mission Control, anything on that?" },
+        { who: "mc", text: "Nothing in NASA's data that answers it. I won't guess." },
+        { who: "nour", text: "Try asking us about airflow, oxygen, smoke detectors or cool flames." }] };
+      return { turns: [
+        { who: "youssef", text: "That's off mission. Let's keep this channel for fire safety." },
+        { who: "nour", text: "Ask us what to do first in a fire, or why flames are round up here." }] };
     }
-    scrollDown();
+    const sources = hits.filter((h) => h.s >= best.s * .6).flatMap((h) => h.e.sources);
+    if (aiState !== "none" && aiState !== "unavailable") {
+      try {
+        const facts = hits.filter((h) => h.s >= best.s * .5).map((h) => "- " + h.e.context).join("\n");
+        const prompt = `Write a radio exchange of 3 or 4 lines between YOUSSEF (the commander), NOUR (the engineer) and MC (Mission Control). ` +
+          `${fromCrew ? "NOUR asks MC the question." : "A visitor asked the question; YOUSSEF passes it to MC."} MC answers using ONLY the facts below. ` +
+          `NOUR then says what it means for their Moon base, and YOUSSEF closes with a short order. Each line starts with the speaker name and a colon, e.g. "MC: ...".` +
+          `\n\nFacts:\n${facts}\n\nQuestion: ${question}`;
+        const turns = parseScript(await withTimeout(aiPrompt(prompt), 45000));
+        const mc = turns.find((t) => t.who === "mc");
+        if (turns.length >= 2 && mc) { mc.sources = sources; mc.label = "From NASA research"; return { turns, via: "Crew lines written by on-device AI from our NASA knowledge file" }; }
+      } catch (err) {
+        if (String(err && err.message) !== "timeout") { aiState = "none"; setStatus("offline", "Crew channel · answers from NASA's knowledge file"); }
+      }
+    }
+    return { turns: buildExchange({ question, hit: best, fromCrew }), via: "Built from our NASA knowledge file" };
   }
 
   async function ask(question) {
-    question = question.trim();
-    if (!question || busy) return;
+    question = question.trim(); if (!question || busy) return;
+    discussed.add(question.toLowerCase());
+    addUser(question); input.value = "";
     busy = true; form.querySelector("button").disabled = true;
-    addUser(question);
-    input.value = "";
-    const typing = addTyping();
-    const minWait = sleep(REDUCED ? 0 : 550);
+    const t = addTyping("youssef");
+    const { turns, via } = await crewFor(question, false);
+    t.remove(); busy = false;
+    await play(turns, via);
+    input.focus({ preventScroll: true });
+  }
 
-    const domain = isDomain(question);
-    const hits = retrieve(question);
-    const best = hits[0];
-    const nasaMatch = best && best.s >= 4 && domain;
-    const sources = nasaMatch ? hits.filter((h) => h.s >= best.s * .6).flatMap((h) => h.e.sources) : [];
-
-    // Try the on-device AI first (also on the first question, which may trigger the model download)
-    if (aiState !== "none" && aiState !== "unavailable") {
-      try {
-        let prompt, label;
-        if (nasaMatch) {
-          const ctx = hits.filter((h) => h.s >= best.s * .5).map((h) => "- " + h.e.context).join("\n");
-          prompt = `Answer the question using ONLY these facts from NASA research. If the facts do not answer it, say "I don't know that from NASA's data yet."\n\nFacts:\n${ctx}\n\nQuestion: ${question}`;
-          label = "nasa";
-        } else {
-          prompt = `Decide what kind of question this is.\n- If it is a science question (physics, chemistry, space, biology, etc.), answer it briefly in 2-3 sentences.\n- If it is NOT about science, reply with exactly one word: REDIRECT\n\nQuestion: ${question}`;
-          label = "general";
-        }
-        await minWait;
-        let el = null;
-        const answer = await withTimeout(aiStream(prompt, (t) => {
-          if (label === "general" && /^\s*R(E(D(I(R(E(C(T)?)?)?)?)?)?)?\s*$/i.test(t)) return; // don't flash "REDIRECT"
-          if (!el) { typing.remove(); el = addBot({ text: "", label }); }
-          el.querySelector(".txt").textContent = t.replace(/\*\*/g, "");
-          scrollDown();
-        }), 45000);
-
-        if (label === "general" && /REDIRECT/i.test(answer)) {
-          if (el) el.remove(); typing.remove();
-          addBot({ text: REDIRECT, label: "redirect" });
-        } else {
-          if (!el) { typing.remove(); el = addBot({ text: answer, label }); }
-          el.insertAdjacentHTML("beforeend", sourcesHTML(sources, label === "general" ? "Answered by on-device AI from general knowledge, not from NASA's data" : "Written by on-device AI from our NASA knowledge file"));
-          scrollDown();
-        }
-        done();
-        return;
-      } catch (err) {
-        console.warn("FlameBot AI unavailable, using offline search:", err);
-        if (String(err && err.message) !== "timeout") { aiState = "none"; setStatus("offline", "Offline search mode"); }
-      }
-    }
-
-    // Backup: keyword search over the knowledge file (always answers)
-    await minWait;
-    typing.remove();
-    if (nasaMatch) {
-      const el = addBot({ text: "", label: "nasa" });
-      await typeOut(el, best.e.answer);
-      el.insertAdjacentHTML("beforeend", sourcesHTML(best.e.sources, "Found by offline search in our NASA knowledge file"));
-      const related = hits.slice(1).filter((h) => h.s >= 4 && h.e.kind === "qa").map((h) => h.e.title).slice(0, 2);
-      renderSuggestions(related.length ? related.concat(SHOWCASE.filter((q) => !related.includes(q)).slice(0, 3)) : SHOWCASE);
-    } else if (domain) {
-      const el = addBot({ text: "" });
-      await typeOut(el, "I don't know that one from NASA's data yet. I'd rather be honest than guess! Try one of these questions:");
-      renderSuggestions(SHOWCASE);
-    } else {
-      addBot({ text: REDIRECT, label: "redirect" });
-      renderSuggestions(SHOWCASE);
-    }
-    scrollDown();
-    done();
-
-    function done() { busy = false; form.querySelector("button").disabled = false; input.focus({ preventScroll: true }); }
+  // The crew talks among themselves: Nour asks Mission Control, the commander closes.
+  async function listenIn() {
+    if (busy) return;
+    let q = SHOWCASE.find((x) => !discussed.has(x.toLowerCase()));
+    if (!q) { discussed.clear(); q = SHOWCASE[0]; }
+    discussed.add(q.toLowerCase());
+    busy = true; form.querySelector("button").disabled = true;
+    const t = addTyping("nour");
+    const { turns, via } = await crewFor(q, true);
+    t.remove(); busy = false;
+    await play(turns, via);
   }
 
   form.addEventListener("submit", (e) => { e.preventDefault(); ask(input.value); });
-
   checkAI();
-
-  // Expose for quick testing in the console: FlameBot.retrieve("why is a flame round")
-  window.FlameBot = { retrieve, isDomain, ask };
+  window.FlameBot = { retrieve, isDomain, ask, listenIn };
 })();
 
 </script>
